@@ -99,6 +99,31 @@ func main() {
 ```
 
 ## Зарезервированные слова - ключевые слова и идентификаторы<a id='2'></a>
+Список идентификаторов:
+```
+Для функций:
+make, len, cap, new, append, copy, close, 
+delete, complex, real, imag, panic, recover
+
+Для констант:
+true, false, iota, nil
+
+Для типов:
+int, int8, int16, int32, int64, uint,
+uint8, uint16, uint32, uint64, uintptr,
+float32, float64, complex128, complex64,
+bool, byte, rune, string, error
+```
+
+Ключевые слова
+```
+break     default      func    interface  select
+case      defer        go      map        struct
+chan      else         goto    package    switch
+const     fallthrough  if      range      type
+continue  for          import  return     var
+```
+
 ## Обзор типов<a id='3'></a>
 ## Строка<a id='4'></a>
 ## Массив<a id='5'></a>
