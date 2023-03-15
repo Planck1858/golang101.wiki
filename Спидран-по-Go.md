@@ -61,15 +61,45 @@ _**Спидран по Go**_
 
 Официальный сайт с документацией и бинарниками - https://go.dev/
 
-"Hello World" на Go:
+### Пример Ping-Pong программы на Go:
 ```go
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"time"
+)
 
 func main() {
-  fmt.Println("Hello World!")
+	var ping string
+	ping = "ping"
+	pong := "pong"
+
+	pingCh := make(chan string, 0)
+	pongCh := make(chan string, 0)
+
+	go func() {
+		for {
+			fmt.Println(<-pingCh)
+			time.Sleep(time.Second)
+			pongCh <- pong
+
+		}
+	}()
+
+	go func() {
+		for {
+			fmt.Println(<-pongCh)
+			time.Sleep(time.Second)
+			pingCh <- ping
+		}
+	}()
+
+	pingCh <- ping
+
+	time.Sleep(time.Second * 10)
 }
+
 ```
 
 ## Зарезервированные слова - ключевые слова и идентификаторы<a id='2'></a>
