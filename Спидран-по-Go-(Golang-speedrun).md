@@ -118,6 +118,20 @@ func main() {
 	close(pingCh) // закрытие канала
 	close(pongCh)
 }
+
+// Вывод программы:
+// ping
+// pong
+// ping
+// pong
+// ping
+// pong
+// ping
+// pong
+// ping
+// pong
+// ping
+// program has ended
 ```
 
 ## Зарезервированные слова - ключевые слова и идентификаторы<a id='2'></a>
