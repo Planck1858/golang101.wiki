@@ -73,7 +73,9 @@ import (
 func main() {
 	var ping string
 	ping = "ping"
-	pong := "pong"
+       	pong := "pong"
+        // а еще можно так
+        // var ping = "ping"
 
 	pingCh := make(chan string, 0)
 	pongCh := make(chan string, 0)
