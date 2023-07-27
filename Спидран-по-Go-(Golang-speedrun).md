@@ -63,43 +63,59 @@ _**Спидран по Go**_
 
 ### Пример Ping-Pong программы на Go:
 ```go
+// Наименование пакета
 package main
 
+// Импортируемые пакеты
 import (
 	"fmt"
 	"time"
 )
 
+// Входная точка в программу
 func main() {
+	// Объявление переменных
 	var ping string
 	ping = "ping"
-        // а еще можно так
-        // var ping = "ping"
-       	pong := "pong" // короткая нотация объявления переменных (не указывая тип)
+	pong := "pong" // короткая нотация (не указывая тип)
+	// А ещё можно так
+	// var ping = "ping"
+	// или
+	// var ping, pong = "ping", "pong"
 
+	// Каналы - примитив синхронизации для передачи данных между горутинами
 	pingCh := make(chan string, 0)
 	pongCh := make(chan string, 0)
 
+	// defer - откладывает выполнение функции до выхода из скоупа тела основной функции
+	defer fmt.Println("program has ended")
+
+	// Запуск горутины с анонимной функцией
 	go func() {
 		for {
-			fmt.Println(<-pingCh)
-			time.Sleep(time.Second)
-			pongCh <- pong
-
+			pingMsg := <-pingCh     // чтение из канала
+			fmt.Println(pingMsg)    // записать значение в поток stdout
+			time.Sleep(time.Second) // остановка хода выполнения кода на 1 секунду
+			pongCh <- pong          // запись в канал
 		}
 	}()
 
 	go func() {
 		for {
-			fmt.Println(<-pongCh)
+			pongMsg := <-pongCh
+			fmt.Println(pongMsg)
 			time.Sleep(time.Second)
 			pingCh <- ping
 		}
 	}()
 
-	pingCh <- ping
+	timer := time.NewTimer(time.Second * 10) // создание таймера на 10 секунд
 
-	time.Sleep(time.Second * 10)
+	pingCh <- ping // так как каналы в горутинах выше простаивают в ожидании чтения, запускаем процесс
+
+	<-timer.C     // ожиданием запись в канал таймера по истечению 10 секунд
+	close(pingCh) // закрытие канала
+	close(pongCh)
 }
 ```
 
