@@ -73,9 +73,9 @@ import (
 func main() {
 	var ping string
 	ping = "ping"
-       	pong := "pong" // короткая нотация объявления переменных (не указывая тип)
         // а еще можно так
         // var ping = "ping"
+       	pong := "pong" // короткая нотация объявления переменных (не указывая тип)
 
 	pingCh := make(chan string, 0)
 	pongCh := make(chan string, 0)
