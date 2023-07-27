@@ -62,7 +62,7 @@ _**Спидран по Go**_
 Официальный сайт с документацией и бинарниками - https://go.dev/
 Где онлайн можно запустить код - https://goplay.tools/ , https://go.dev/play/ , https://goplay.space/
 
-### Пример Ping-Pong программы на Go:
+### Пример программы на Go:
 ```go
 // Наименование пакета
 package main
