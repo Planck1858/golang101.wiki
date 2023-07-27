@@ -92,6 +92,7 @@ func main() {
 
 	// Запуск горутины с анонимной функцией
 	go func() {
+                // Бесконечный цикл
 		for {
 			pingMsg := <-pingCh     // чтение из канала
 			fmt.Println(pingMsg)    // записать значение в поток stdout
