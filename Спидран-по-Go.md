@@ -73,7 +73,7 @@ import (
 func main() {
 	var ping string
 	ping = "ping"
-       	pong := "pong"
+       	pong := "pong" // короткая нотация объявления переменных (не указывая тип)
         // а еще можно так
         // var ping = "ping"
 
