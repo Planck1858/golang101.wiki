@@ -5,5 +5,5 @@ _Если вы первопроходцы в Go, то начните с_
 **1. Go tour - поверхностный обзор языка:** https://go.dev/tour/welcome/1  
 **2. Go Class - отличный бесплатный видео-курс:** https://shorturl.at/lBT06   
 **3. Официальная документация**: https://github.com/golang/go/wiki   
-**4. Хорошая онлайн книга _(достаточно глубокая)_:** https://go101.org/article/101.html
+**4. Хорошая онлайн книга _(достаточно глубокая)_:** https://go101.org/article/101.html    
 **5. Golang Roadmap:** https://roadmap.sh/golang
