@@ -7,3 +7,8 @@ _Если вы первопроходцы в Go, то начните с_
 **3. Официальная документация**: https://github.com/golang/go/wiki   
 **4. Хорошая онлайн книга _(достаточно глубокая)_:** https://go101.org/article/101.html    
 **5. Golang Roadmap:** https://roadmap.sh/golang
+
+_Где запускать код онлайн_
+- https://goplay.tools
+- https://go.dev/play
+- https://goplay.space
